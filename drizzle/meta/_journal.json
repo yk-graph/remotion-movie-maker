@@ -15,6 +15,13 @@
       "when": 1798828541431,
       "tag": "0001_video",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798828542206,
+      "tag": "0002_caption",
+      "breakpoints": true
     }
   ]
 }

@@ -1,6 +1,8 @@
-import { relations } from "drizzle-orm";
+import { relations, sql } from "drizzle-orm";
 import {
+  check,
   index,
+  integer,
   pgTable,
   primaryKey,
   text,
@@ -64,8 +66,35 @@ export const videoTag = pgTable(
   ],
 );
 
+// Text shown on screen and read aloud. Times match Remotion's Caption type.
+export const caption = pgTable(
+  "caption",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    videoId: uuid("video_id")
+      .notNull()
+      .references(() => video.id, { onDelete: "cascade" }),
+    startMs: integer("start_ms").notNull(),
+    endMs: integer("end_ms").notNull(),
+    text: text("text").notNull(),
+    ...timestamps,
+  },
+  (table) => [
+    unique("caption_video_id_start_ms_unique").on(table.videoId, table.startMs),
+    check(
+      "caption_time_range_check",
+      sql`${table.startMs} >= 0 and ${table.endMs} > ${table.startMs}`,
+    ),
+  ],
+);
+
 export const videoRelations = relations(video, ({ many }) => ({
   videoTags: many(videoTag),
+  captions: many(caption),
+}));
+
+export const captionRelations = relations(caption, ({ one }) => ({
+  video: one(video, { fields: [caption.videoId], references: [video.id] }),
 }));
 
 export const tagRelations = relations(tag, ({ many }) => ({
