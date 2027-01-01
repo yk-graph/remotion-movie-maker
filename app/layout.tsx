@@ -3,12 +3,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Remotion Movie Maker",
-  description: "Remotionで作った縦型ショート動画の管理サイト",
+  description: "A site for managing vertical short videos made with Remotion",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja">
+    <html lang="en">
       <body>{children}</body>
     </html>
   );
