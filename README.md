@@ -1,23 +1,23 @@
 # remotion-movie-maker
 
-Remotionで作った縦型ショート動画を管理するサイトです。Next.js 16（App Router）、TypeScript、Tailwind CSSを使っています。
+A site for managing vertical short videos made with Remotion. Built with Next.js 16 (App Router), TypeScript, and Tailwind CSS.
 
-## 開発
+## Development
 
-Node.js 20.9以上が必要です。
+Requires Node.js 20.9 or later.
 
 ```bash
 npm install
 npm run dev
 ```
 
-http://localhost:3000 を開くと表示を確認できます。
+Open http://localhost:3000 to view the site.
 
-| コマンド | 内容 |
+| Command | Description |
 |---|---|
-| `npm run dev` | 開発サーバーを起動 |
-| `npm run build` | 本番用にビルド |
-| `npm run start` | ビルドしたサイトを起動 |
-| `npm run lint` | ESLintでチェック |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm run start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-`main` に入った変更は、Vercelが自動でデプロイします。
+Vercel automatically deploys changes merged into `main`.
